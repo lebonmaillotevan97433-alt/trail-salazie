@@ -89,7 +89,7 @@ env.backends.onnx.wasm.numThreads=1
 generate=await pipeline('text-generation','onnx-community/Qwen2.5-0.5B-Instruct',{device:'wasm',dtype:'q8',progress_callback:e=>{if(e.status==='progress'&&e.total>10000000)postMessage({progress:Math.floor(e.progress)})}})
 postMessage({ready:true});return
 }
-const output=await generate(data.messages,{max_new_tokens:170,do_sample:false,repetition_penalty:1.12,return_full_text:false})
+const output=await generate(data.messages,{max_new_tokens:170,do_sample:false,repetition_penalty:1.05,return_full_text:false})
 const result=output[0].generated_text
 const answer=typeof result==='string'?result:result.at(-1).content
 if(!answer.trim())throw Error()
@@ -147,7 +147,8 @@ const place=places.find(x=>n.replaceAll(' ','').includes(norm(x).replaceAll(' ',
 const dist=q.replace(',','.').match(/(\d+(?:\.\d+)?)\s*(km|kilom)/i),gain=q.match(/(\d+)\s*m(?:\b|ètre)/i)
 const level=['Facile','Moyen','Difficile'].find(x=>n.includes(norm(x)))
 const type=['Boucle','Aller-retour','Aller simple'].find(x=>n.includes(norm(x)))
-let id=predict(q),generated=false
+const alternating=/altern|fractionn|marche.*cour|cour.*march/.test(n)
+let id=alternating?'start':predict(q),generated=false
 const detail=x=>{const p=show(format(x)+'\n'+x.desc+(x.steps?'\n'+x.steps:''));add(p,'Ouvrir la fiche ↗',x.source)}
 const ordinal=n.match(/^(?:detail |details |et |montre )?(?:du |de |la |le |l |numero )*(1|2|3|4|5|premiere?|deuxieme|seconde?|troisieme)(?: fiche)?$/)
 let raceHits=matches(races,n.replace('grand raid','diagonale'))
@@ -167,7 +168,7 @@ if(a.km&&b.km)txt+='\nÉcart de '+Math.abs(a.km-b.km).toLocaleString('fr-FR')+' 
 show(txt)
 }else if(/histoire|legende|origine|blog|petrifiante|chouchou|heva/.test(n)){
 const hits=matches(story,n);if(hits.length)detail(hits[0]);else{const p=show('Les Carnets de Salazie');story.forEach(x=>add(p,x.name,x.source))}
-}else if(/mascareignes|diagonale|grand raid|zembrocal|bourbon|metis|dalons|geants|bce\b|coeur de l est|course|dossard|competition|trail tour|ultra mafate/.test(n)){
+}else if(/mascareignes|diagonale|grand raid|zembrocal|bourbon|metis|dalons|geants|bce\b|coeur de l est|courses\b|dossard|competition|trail tour|ultra mafate|quelle course|calendrier|course de \d+ km/.test(n)&&!alternating){
 let out=raceHits.length?raceHits:races
 if(dist)out=out.filter(x=>parseFloat(x.stats)===+dist[1])
 if(/solo/.test(n))out=out.filter(x=>/solo/i.test(x.stats));if(/relais/.test(n))out=out.filter(x=>/relais/i.test(x.stats+x.name))
@@ -188,12 +189,13 @@ if(/tous les niveaux/.test(n))delete f.level
 const results=names.filter(x=>(!f.place||x.place===f.place)&&(!f.level||x.level===f.level)&&(!f.type||x.type===f.type)&&(f.limit==null||(x.km!=null&&x.km<=f.limit))&&(f.up==null||(x.up!=null&&x.up<=f.up)))
 const key=/montee|denivele/.test(n)?'up':'km';results.sort((a,b)=>(a[key]??Infinity)-(b[key]??Infinity))
 listPicks(results,['Sorties',f.place,f.level,f.type,f.limit!=null?'≤ '+f.limit+' km':'',f.up!=null?'≤ '+f.up+' m D+':''].filter(Boolean).join(' · '))
-}else if(id==='price'){show(examples.find(x=>x[0]===id)[2])}
+}else if(alternating){show('Commence en marchant sur du plat. Quand tu es à l’aise, trottine jusqu’à un repère proche, puis marche jusqu’à pouvoir parler sans effort. Recommence si tu te sens bien. Dans les côtes, reste à la marche. Tu peux aussi faire toute la sortie en marchant.')}else if(id==='price'){show(examples.find(x=>x[0]===id)[2])}
 else if(ready){
 generated=true;lock(true);statusAI.textContent='Réflexion en cours…'
 const hints=examples.find(x=>x[0]===id)?.[2]||''
-const context=lastPicks.slice(0,3).map(format).join('; ')
-worker.postMessage({messages:[{role:'system',content:'Tu es un guide du trail à La Réunion. Réponds uniquement en français, en 3 phrases simples et utiles pour un débutant. Reste sur le trail. Ne donne pas de diagnostic ni de conseil médical. Ne suppose jamais un sentier ouvert, ne crée aucune distance ou adresse. Si tu ignores un fait, dis-le. Repères : '+hints+' '+context},...history.slice(-4),{role:'user',content:q}]})
+const context=lastPicks.slice(0,2).map(format).join('; ')
+if(hints)show('Conseil du guide · '+hints)
+worker.postMessage({messages:[{role:'system',content:'Réponds directement à la question en français simple. Donne un exemple concret. Ne te présente pas. Sujet : trail et randonnée. Aucune prescription médicale, aucun état de sentier en direct. Si tu ignores un fait, dis-le.'},...history.slice(-4),{role:'user',content:(context?'Parcours : '+context+'\\n':'')+(hints?'Conseil déjà reçu : '+hints+'\\n':'')+'Question : '+q+'\\nRéponse pratique en deux phrases en français :'}]})
 timer=setTimeout(fail,120000)
 }else{
 const answer=examples.find(x=>x[0]===id)?.[2]
