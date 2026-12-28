@@ -1,0 +1,13 @@
+body{font-family:Arial,Helvetica,sans-serif;background:#f8f8f3}
+body>header:has(h1){background:linear-gradient(90deg,#062a25ef,#062a2585),url(hauts.webp) center 55%/cover;color:#fff;padding-block:clamp(38px,6vw,95px)}
+header h1{max-width:840px;text-wrap:balance}
+nav a{text-underline-offset:4px}nav{gap:14px}
+article{overflow-wrap:anywhere}
+main .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+main .grid article{border-top:4px solid #8aab58;box-shadow:0 4px 16px #103b3508}
+main .grid article:nth-child(even){border-color:#e8ab57}
+main .stats{flex-wrap:wrap}
+main .related a{line-height:1.55}
+:focus-visible{outline:3px solid #de8525;outline-offset:3px}
+footer{overflow-wrap:anywhere}
+@media(max-width:600px){nav{font-size:14px;flex-wrap:wrap}nav b{width:100%}main .grid article{padding:18px}h1{overflow-wrap:anywhere}}

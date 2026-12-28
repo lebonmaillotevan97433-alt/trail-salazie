@@ -1,0 +1,58 @@
+:root{--ink:#103b35;--lime:#d9fa83;--pad:max(5.5vw,calc((100vw - 1300px)/2));scroll-padding-top:86px}
+body{background:#f8f8f3;font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+[hidden]{display:none!important}
+nav,section,header,footer{padding-inline:var(--pad)}
+nav{position:sticky;top:0;z-index:10;background:#f8f8f3;padding-block:15px;box-shadow:0 1px #103b3515}
+.brand{font-size:23px;letter-spacing:-1px;font-weight:850;white-space:nowrap}
+.brand span{display:inline-block;font-size:23px;letter-spacing:-6px;margin-right:10px;transform:scaleX(1.3)}
+.brand span:after{content:'▲';color:#689154;font-size:16px}
+#links,.actions,.finder,#filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#links{gap:clamp(16px,2.4vw,36px)}#links a:hover{text-decoration:underline}
+.guide{background:var(--ink);color:var(--lime);padding:11px 20px;border-radius:28px}
+.skip{position:absolute;top:-100px;z-index:15;background:white;padding:10px}.skip:focus{top:0}
+#menu{display:none}
+header{background:linear-gradient(90deg,rgba(5,32,28,.83),rgba(4,26,23,.46) 43%,transparent 78%),url(hauts.webp) center 52%/cover;color:white;padding-block:clamp(70px,8vw,130px)}
+header small{color:var(--lime);font:700 12px Arial;letter-spacing:2.6px}
+header h1{font-size:clamp(66px,8vw,124px);text-transform:none;letter-spacing:-.075em;line-height:1.04;margin:16px 0}
+header em{font-family:Georgia,serif;letter-spacing:-.07em;font-weight:normal}
+header p{max-width:470px;font-size:clamp(17px,1.4vw,21px);line-height:1.5;margin:16px 0 30px}
+.actions a{margin:0;padding:14px 23px;font:700 16px Arial}
+.read{background:#0e292944}
+section{padding-block:58px}h2{font-size:clamp(34px,4vw,60px);margin:10px 0 20px;line-height:1.07}
+h3{font-size:26px;line-height:1.15;letter-spacing:-.04em}
+button,input,select{font-family:inherit;min-height:42px}
+input[type=checkbox]{min-height:0}
+button:hover,.guide:hover{filter:brightness(.92)}
+.finder{gap:14px;margin:12px 0}
+input[type=search]{border:1px solid #bac8c0;background:white;color:var(--ink);padding:13px 20px;border-radius:28px;font-size:16px;flex:1;min-width:220px;max-width:100%;width:100%}
+#filters{gap:4px}#filters button{border-color:transparent;margin:0}
+#advanced{border-color:#b0beb5}
+#options{background:#e8eee6;padding:20px;border-radius:15px}.tools:first-child{margin:0}
+#count,#raceCount{font-size:14px;font-weight:500;margin:18px 0}
+#sentiers .grid,#courses .grid,.stories{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+#sentiers article,#courses article,.stories a{border:0;padding:23px;border-radius:19px;overflow:hidden;overflow-wrap:anywhere;box-shadow:0 3px 14px #0e292909}
+#sentiers article{display:flex;flex-direction:column;align-items:flex-start;height:100%}
+#sentiers article>p{flex:1}
+.photo{margin:-23px -23px 20px;align-self:stretch;aspect-ratio:2/1;background-image:url(paysages.webp);background-size:204% 306%;position:relative;background-color:#bed6b4}
+.pic0{background-position:0 0}.pic1{background-position:100% 0}.pic2{background-position:0 50%}.pic3{background-position:100% 50%}.pic4{background-position:0 100%}.pic5{background-position:100% 100%}
+.photo button{position:absolute;right:10px;top:10px;width:42px;border:0;background:white;color:var(--ink);padding:0;font:25px Arial}
+.photo button[aria-pressed=true]{color:#a53627}
+.share{border:0;text-decoration:underline;font-size:14px;padding:0;margin:6px 0 0}
+.stats{width:100%;flex-wrap:wrap;gap:8px 14px}
+article small{font:700 12px/1.5 Arial;letter-spacing:.8px}
+#more,#moreRace{display:block;margin:28px auto 0;padding:13px 25px}
+.directory{padding-block:17px;border-top:1px solid #103b3533;margin:25px 0 0}
+#courses button{color:var(--lime);border-color:#ffffff66}
+#courses .group{font-size:clamp(25px,2.8vw,40px);margin-top:42px}
+#courses .family>p,.race-note{max-width:850px}
+#courses .grid{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+#courses .family article:only-child{max-width:850px}
+#courses article:target{outline:2px solid var(--lime)}
+#courses details{padding-block:15px}
+#coach{background:#ecf0e5}#coach .chat{top:90px}
+#blog{background:#f8f8f3}.stories h3{font-size:28px}
+#depart{background:#153b34;color:white}#depart p{max-width:750px}
+footer{padding-block:28px}
+:focus-visible{outline:3px solid #de8525;outline-offset:3px}
+@media(max-width:1000px){#sentiers .grid,.stories{grid-template-columns:repeat(2,minmax(0,1fr))}#menu{display:block}#links{display:none;width:100%}#links.open{display:flex;flex-direction:column;align-items:stretch;padding:10px 0}#links a{padding:7px 12px}nav{justify-content:space-between;padding-block:10px}#coach .chat{top:auto}}
+@media(max-width:680px){#sentiers .grid,.stories{grid-template-columns:1fr}section{padding-block:36px}header{background-position:67% center;padding-block:72px 48px;background-image:linear-gradient(90deg,#062a25bf,#09282033),linear-gradient(0deg,#08201cb3,transparent),url(hauts.webp)}header h1{font-size:clamp(48px,13.2vw,80px)}header p{font-size:17px;max-width:86%}.actions{gap:8px}.actions a{padding:13px 14px;font-size:14px}.finder{gap:9px}#filters{order:3}#filters button{padding:8px 10px;font-size:14px}.brand{font-size:20px}#sentiers .row h2{margin-bottom:0}#saved{margin-left:0}#courses select{max-width:100%}#coach{grid-template-columns:minmax(0,1fr)}.proposal{padding:18px}.proposal input,.proposal select{min-width:0}#askTrail button{padding:10px}#askTrail input{min-width:0}}
