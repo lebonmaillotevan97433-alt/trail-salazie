@@ -1,0 +1,19 @@
+.guidepage{margin:0;background:#f7f6ef;color:#143c34;font:18px/1.6 system-ui}
+.guidepage main{max-width:780px;padding:4vw;margin:auto}
+.guidepage h1{font-size:clamp(34px,6vw,68px);letter-spacing:-.045em;line-height:1.04;text-wrap:balance}
+.guidepage a,.rail a,#duel a{color:#075e49;text-underline-offset:4px;font-weight:650}
+.rail,.guidepage .stats,.comparaison{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.rail img{vertical-align:middle;border-radius:12px}
+.guidepage .stats,.guidepage details,#duel,.bulletin{background:#e2eee3;border-radius:20px;padding:20px;margin:20px 0;color:#153e34}
+.guidepage .stats{font-size:1.18em}
+.guidepage summary{cursor:pointer;font-weight:700}
+.guidepage input,.guidepage canvas,.guidepage figure img{width:100%;margin:12px 0;border-radius:12px;accent-color:#176749}
+.guidepage figure{margin:20px 0;font-size:.85em}
+.guidepage canvas{background:#fff}
+.guidepage .go,.night,#sentiers article button.cmp,#duel button{display:inline-block;background:#124e41;color:white;border:0;border-radius:25px;padding:11px 17px;font:600 15px system-ui;cursor:pointer;text-decoration:none;position:static;width:fit-content;margin:6px 0}
+#sentiers article button.cmp[aria-pressed=true]{background:#98431f}
+.comparaison{align-items:stretch}
+.comparaison>div{flex:1 1 175px;padding:14px;background:white;border-radius:14px}
+html.lune{background:#141c19;filter:invert(1) hue-rotate(180deg)}
+html.lune :is(img,canvas,.photo,header,video){filter:invert(1) hue-rotate(180deg)}
+html.lune body{background-color:#f6faf8}
