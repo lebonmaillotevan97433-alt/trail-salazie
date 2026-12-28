@@ -1,0 +1,16 @@
+#carte{background:#e8eee6}#carte .duo,.duo{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}
+.panel{background:white;border-radius:20px;padding:clamp(18px,3vw,34px);min-width:0}
+.panel h3{margin-top:0}.panel p,.panel a{font-size:16px}.panel select{width:100%;margin:12px 0}
+#relief{height:340px;isolation:isolate;border-radius:14px;margin:12px 0}
+#relief svg{inset:auto;z-index:auto;position:absolute}#relief .leaflet-overlay-pane svg{top:0;left:0}
+#localRoutes a,#local a{display:block;padding:11px 0;border-bottom:1px solid #dfe6dc;text-decoration:none}
+#localRoutes a:hover,#local a:hover{text-decoration:underline}
+#carte button,#install{background:#103b35;color:white;margin:6px 6px 6px 0}
+#agenda{background:#f6e8d5}
+#agenda .event{display:grid;grid-template-columns:23% 1fr auto;align-items:center;padding:20px 0;gap:18px;border-bottom:1px solid #103b3540}
+.event b{font-size:clamp(18px,2vw,26px);letter-spacing:-.03em}.event p{margin:0}.event a{font-size:15px}
+figure{margin:0}figure img{width:100%;height:clamp(180px,23vw,300px);object-fit:cover;border-radius:16px}figcaption{font-size:14px}
+#local{background:#e8eee6}#local details{margin-top:20px}#blog .duo{margin-top:30px}
+#links{gap:clamp(12px,1.5vw,24px)}#links a{font-size:15px}
+@media(max-width:1100px){#menu{display:block}#links{display:none;width:100%}#links.open{display:flex;flex-direction:column;align-items:stretch;max-height:70vh;overflow:auto}#links.open a{padding:9px 14px}nav{justify-content:space-between}}
+@media(max-width:760px){#carte .duo,.duo,#agenda .event{grid-template-columns:minmax(0,1fr);gap:14px}#agenda .event{gap:6px}.panel{overflow-wrap:anywhere}#relief{height:280px}}
