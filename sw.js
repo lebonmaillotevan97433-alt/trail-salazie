@@ -1,5 +1,5 @@
-const key='salazie-guide-20261228-v2'
-self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(['./','./terrain.css','./terrain.js','./guide.css','./plus.css','./guide-plus.js','./hauts.webp','./paysages.webp','./fiches.css','./en.html','./village.jpg','./piton.jpg'])).then(()=>self.skipWaiting())))
+const key='salazie-guide-20270101-v3'
+self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(['./','./terrain.css','./terrain.js','./guide.css','./plus.css','./guide-plus.js','./hauts.webp','./icone192.png','./sentier-11.html','./sentier-2.html','./v7.webp','./vp60.webp','./fiches.css','./en.html','./village.jpg','./piton.jpg'])).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('salazie-guide-')&&k!==key).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
 self.addEventListener('fetch',e=>{
 const r=e.request,u=new URL(r.url)

@@ -17,7 +17,7 @@ function render(){
  for(const [c,b] of sel){
  const box=document.createElement('div'),a=c.querySelector('a[href^=sentier-]').cloneNode(false),p=document.createElement('p'),x=c.dataset,del=document.createElement('button')
  a.textContent=c.querySelector('h3').textContent
- p.textContent=x.level+' · '+x.type+' · '+Array.from(c.querySelector('.stats').children,t=>t.textContent).join(' · ')
+ p.textContent=x.level+' · '+(x.type==='Aller simple'&&q('#round').checked?'Retour compris':x.type)+' · '+(c.querySelector('.stats').dataset.km?Array.from(c.querySelector('.stats').children,t=>t.textContent).join(' · '):'Distance libre')
  del.textContent='Retirer';del.onclick=()=>b.click();box.append(a,p,del);row.append(box)
  }
 }
@@ -27,7 +27,7 @@ for(const c of document.querySelectorAll('#sentiers article')){
  b.onclick=()=>{
  if(sel.has(c))sel.delete(c)
  else if(sel.size<3)sel.set(c,b)
- else{panel.scrollIntoView({block:'center'});return}
+ else{panel.querySelector('h3').textContent='Retire une sortie pour en comparer une autre';panel.scrollIntoView({block:'center'});return}
  b.setAttribute('aria-pressed',String(sel.has(c)));b.textContent=sel.has(c)?'✓ Retirer du comparatif':'Comparer';render()
  if(sel.size>=2&&sel.has(c))panel.scrollIntoView({block:'center'})
  };c.append(b)
@@ -64,4 +64,43 @@ file.onchange=async()=>{
  };range.oninput()
  }catch{out.textContent='Choisis une trace GPX avec altitudes, de moins de 12 Mo.'}
 }
+})()
+;(()=>{
+const $=s=>document.querySelector(s)
+const up=$('.up')
+if(up){
+ const position=()=>up.hidden=window.scrollY<850
+ position();addEventListener('scroll',position,{passive:true})
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#links').classList.contains('open')){$('#menu').click();$('#menu').focus()}})
+ const updateFav=()=>{
+ try{
+ const next=new Set(JSON.parse(localStorage.getItem('trail974')||'[]'))
+ fav.clear();next.forEach(x=>fav.add(x))
+ for(const c of cards){
+ const title=c.querySelector('h3').textContent,b=c.querySelector('.photo button'),on=fav.has(title)
+ b.textContent=on?'♥':'♡';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',(on?'Retirer des favoris · ':'Ajouter aux favoris · ')+title)
+ }
+ refresh()
+ }catch{}
+ }
+ addEventListener('pageshow',e=>{if(e.persisted)updateFav()})
+ addEventListener('storage',e=>{if(e.key==='trail974')updateFav()})
+}
+if(!$('#heart'))return
+const heart=$('#heart'),name=$('h1').textContent,note=$('#feedback')
+function loadFav(){try{return new Set(JSON.parse(localStorage.getItem('trail974')||'[]'))}catch{return new Set()}}
+function show(){const on=loadFav().has(name);heart.textContent=on?'♥ Retirer des favoris':'♡ Ajouter aux favoris';heart.setAttribute('aria-pressed',String(on))}
+heart.onclick=()=>{const f=loadFav();if(f.has(name))f.delete(name);else f.add(name)
+try{localStorage.setItem('trail974',JSON.stringify([...f]));show();note.textContent=f.has(name)?'Enregistré sur cet appareil.':'Retiré de tes favoris.'}catch{note.textContent='Le navigateur bloque la sauvegarde locale.'}}
+show();addEventListener('pageshow',show);addEventListener('storage',show)
+$('#printRoute').onclick=()=>window.print()
+$('#copyRoute').onclick=async()=>{const url=$('link[rel=canonical]').href;try{await navigator.clipboard.writeText(url);note.textContent='Lien copié.'}catch{prompt('Copie ce lien',url)}}
+if(!$('#pace'))return
+function estimate(){
+ const pace=$('#pace'),pause=$('#breaks'),out=$('#timeEstimate')
+ if(!pace.value||!pace.validity.valid||!pause.validity.valid){out.textContent='Renseigne ton allure et des pauses valides.';return}
+ const km=Number($('.stats').dataset.km)*($('#twice')?.checked?2:1),mins=Math.ceil(km*Number(pace.value)+Number(pause.value)-1e-8)
+ out.textContent=km.toLocaleString('fr-FR')+' km · environ '+(mins>=60?Math.floor(mins/60)+' h ':'')+mins%60+' min'
+}
+for(const input of document.querySelectorAll('.prep input[type=number],#twice'))input.addEventListener('input',estimate)
 })()
